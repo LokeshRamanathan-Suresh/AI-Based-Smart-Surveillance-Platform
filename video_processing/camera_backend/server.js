@@ -16,7 +16,7 @@
  *
  * Environment variables (copy .env.example → .env):
  *   GEMINI_API_KEY       your Google AI Studio / Gemini API key
- *   GEMINI_MODEL         model name (default: gemini-2.0-flash)
+ *   GEMINI_MODEL         model name (default: gemini-3.8-flash)
  */
 
 require('dotenv').config()
@@ -169,7 +169,7 @@ app.post('/gemini/analyze', async (req, res) => {
   const { subject, coords } = req.body ?? {}
 
   const apiKey   = process.env.GEMINI_API_KEY
-  const model    = process.env.GEMINI_MODEL || 'gemini-2.0-flash'
+  const model    = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
 
   if (!apiKey) {
     return res.status(503).json({

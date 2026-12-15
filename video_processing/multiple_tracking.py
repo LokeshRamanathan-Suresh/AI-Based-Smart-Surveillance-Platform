@@ -51,7 +51,7 @@ try:
     GEMINI_AVAILABLE = True
 except ImportError:
     GEMINI_AVAILABLE = False
-    logging.warning("Gemini analyzer not available - install google-generativeai pillow")
+    logging.warning("Gemini analyzer not available - install google-genai pillow")
 
 # Configure logging
 logging.basicConfig(
@@ -105,7 +105,7 @@ MODEL_LOCK          = threading.Lock()
 
 # ── Gemini Activity Analysis ──────────────────────────────────────────────────
 GEMINI_API_KEY            = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL              = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+GEMINI_MODEL              = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 activity_analysis_enabled = GEMINI_AVAILABLE and bool(GEMINI_API_KEY)
 suspicious_activities_log = deque(maxlen=100)
 gemini_analyzer           = None

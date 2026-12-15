@@ -143,7 +143,7 @@ node server.js
 
 The Express source uses `dotenv` and reads:
 - `GEMINI_API_KEY`
-- `GEMINI_MODEL` (default: `gemini-2.0-flash`)
+- `GEMINI_MODEL` (default: `gemini-3.8-flash`)
 
 The checked-in example file is `video_processing/camera_backend/.env.example`. Review both Python and Node configuration before enabling Gemini to ensure that the expected environment variables are available to each process. Never commit `.env` or credentials.
 

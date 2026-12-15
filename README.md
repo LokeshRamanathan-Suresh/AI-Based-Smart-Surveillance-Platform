@@ -114,8 +114,8 @@ Some runtime directories and model files are created or downloaded when the appl
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd AI-Powered-Smart-Surveillance-Platform
+git clone https://github.com/LokeshRamanathan-Suresh/AI-Based-Smart-Surveillance-Platform.git
+cd AI-Based-Smart-Surveillance-Platform
 ```
 
 Replace the placeholder with the repository URL shown on your GitHub page.
@@ -134,7 +134,7 @@ Open `video_processing/camera_backend/.env` in a text editor and set your own ke
 
 ```dotenv
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.0-flash
+GEMINI_MODEL=gemini-3.8-flash
 ```
 
 Paste your own key after the equals sign in your local `.env` file. Do not put a real key in `.env.example`, source code, screenshots, or any `VITE_` frontend variable. The `.env` file is ignored by Git and must never be committed. The Express service loads it with `dotenv`, and the Python service loads the same file with `python-dotenv`. When `GEMINI_API_KEY` is blank, Gemini-assisted analysis remains disabled; the rest of the local application can still run.
@@ -144,7 +144,7 @@ Paste your own key after the equals sign in your local `.env` file. Do not put a
 Create and activate a virtual environment, then install the provided Python dependency list. Python 3.10 or 3.11 is recommended for the DeepFace/TensorFlow stack.
 
 ```bash
-cd ../../video_processing
+cd video_processing
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

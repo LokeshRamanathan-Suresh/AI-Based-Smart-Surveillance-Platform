@@ -12,7 +12,7 @@ Architecture:
   • Threaded to avoid blocking video processing
 
 Requirements:
-  pip install google-generativeai pillow
+  pip install google-genai pillow
 """
 
 import os
@@ -27,7 +27,7 @@ from datetime import datetime
 import asyncio
 
 try:
-    import google.generativeai as genai
+    from google import genai
     import PIL.Image
     GEMINI_IMPORT_ERROR = None
 except ImportError as e:
@@ -47,25 +47,24 @@ class GeminiActivityAnalyzer:
     Analyzes face frames and activities using Google Gemini API for suspicious behavior detection.
     """
 
-    def __init__(self, api_key: str, model: str = "gemini-2.0-flash"):
+    def __init__(self, api_key: str, model: str = "gemini-3.8-flash"):
         """
         Initialize Gemini analyzer.
 
         Args:
             api_key: Google Gemini API key
-            model: Gemini model to use (gemini-2.0-flash, gemini-1.5-flash, etc.)
+            model: Gemini model to use (gemini-3.8-flash, gemini-1.5-flash, etc.)
         """
         if genai is None:
             raise ImportError(
-                f"google-generativeai is not installed: {GEMINI_IMPORT_ERROR}\n"
-                "Fix: pip install google-generativeai pillow"
+                f"google-genai is not installed: {GEMINI_IMPORT_ERROR}\n"
+                "Fix: pip install google-genai pillow"
             )
 
         self.api_key = api_key
         self.model_name = model
 
-        genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel(model)
+        self.client = genai.Client(api_key=api_key)
 
         # Cache to avoid analyzing same face multiple times
         self.analysis_cache: Dict[str, Dict] = {}
@@ -203,8 +202,9 @@ class GeminiActivityAnalyzer:
             # Send prompt + all frames as a single Gemini request
             content = [prompt] + pil_images
             raw_text = await asyncio.to_thread(
-                self.model.generate_content,
-                content,
+                self.client.models.generate_content,
+                model=self.model_name,
+                contents=content,
             )
             analysis = self._process_response_text(raw_text.text, face_id, timestamp)
             self.analysis_cache[cache_key] = analysis
@@ -274,8 +274,9 @@ class GeminiActivityAnalyzer:
         Runs the blocking SDK call in a thread so the event loop isn't blocked.
         """
         response = await asyncio.to_thread(
-            self.model.generate_content,
-            [prompt, image],
+            self.client.models.generate_content,
+            model=self.model_name,
+            contents=[prompt, image],
         )
         return response.text
 
@@ -413,7 +414,7 @@ class GeminiActivityAnalyzer:
 _analyzer_instance: Optional[GeminiActivityAnalyzer] = None
 
 
-def get_analyzer(api_key: str, model: str = "gemini-2.0-flash") -> GeminiActivityAnalyzer:
+def get_analyzer(api_key: str, model: str = "gemini-3.8-flash") -> GeminiActivityAnalyzer:
     """Get or create the singleton GeminiActivityAnalyzer instance."""
     global _analyzer_instance
     if _analyzer_instance is None:
