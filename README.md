@@ -107,7 +107,7 @@ Some runtime directories and model files are created or downloaded when the appl
 
 - Node.js **20.19+** or **22.12+** (as specified by the frontend package)
 - npm
-- Python 3.10+
+- Python 3.11+
 - A webcam accessible to OpenCV for live capture
 - A Google Gemini API key only if Gemini analysis is to be enabled (optional; users provide their own)
 
@@ -141,7 +141,7 @@ Paste your own key after the equals sign in your local `.env` file. Do not put a
 
 ### 3. Install Python dependencies
 
-Create and activate a virtual environment, then install the provided Python dependency list. Python 3.10 or 3.11 is recommended for the DeepFace/TensorFlow stack.
+Create and activate a virtual environment, then install the provided Python dependency list. Python 3.11+ is required by the Google Gen AI SDK 3.x. Verify DeepFace/TensorFlow compatibility in your target environment.
 
 ```bash
 cd video_processing
