@@ -4,7 +4,7 @@ This public release is a sanitized source snapshot of the collaborative project.
 
 The following names appear in the original repository commit-author metadata. This list does not infer individual roles or contribution sizes.
 
-- AdityaSaiC
-- ElAmoen3D
+- Aditya Chemmanraju
+- Gabriel Aceituno Gonzalez
 - Lokesh Ramanathan Suresh
 - Rohit Vummadi
