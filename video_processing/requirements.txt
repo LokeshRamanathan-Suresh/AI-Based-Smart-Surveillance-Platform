@@ -1,0 +1,9 @@
+# Install with Python 3.10 or 3.11 in a virtual environment.
+# DeepFace pulls its TensorFlow/Keras runtime; installation can be platform-dependent.
+numpy>=1.26,<2.0
+opencv-python>=4.10
+deepface>=0.0.93
+Pillow>=10.0
+python-dotenv>=1.0.1
+google-generativeai>=0.8.5
+httpx>=0.27
